@@ -176,7 +176,8 @@ The key lives in `dart_defines.json` at the project root, which is gitignored:
   - League filter or favourite teams.
   - Offline cache (`hive_ce` / `drift`).
   - App icon and name (the Android label is still `football_fixture_tracker`).
-  - `git init` and a first commit (the project isn't a git repo yet).
+  - Push to a remote (e.g. a private GitHub repo) for an off-PC backup.
+- [x] Git repository set up on branch `main` with a first commit (`dart_defines.json` and build output are ignored; `.idea/runConfigurations/` is tracked).
 
 ---
 
