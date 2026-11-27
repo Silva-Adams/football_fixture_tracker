@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Football Fixtures",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "toolArgs": ["--dart-define-from-file=dart_defines.json"]
+    },
+    {
+      // football-data.org only allows browser requests from exactly
+      // http://localhost (port 80). Flutter web's default random port is
+      // blocked by CORS, so pin it.
+      "name": "Football Fixtures (Chrome)",
+      "request": "launch",
+      "type": "dart",
+      "program": "lib/main.dart",
+      "deviceId": "chrome",
+      "toolArgs": [
+        "--dart-define-from-file=dart_defines.json",
+        "--web-hostname=localhost",
+        "--web-port=80"
+      ]
+    }
+  ]
+}
