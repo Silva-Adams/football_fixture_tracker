@@ -4,6 +4,7 @@ import 'package:football_fixture_tracker/core/errors/failures.dart';
 import 'package:football_fixture_tracker/features/fixtures/domain/entities/fixture.dart';
 import 'package:football_fixture_tracker/features/fixtures/domain/repositories/fixtures_repository.dart';
 import 'package:football_fixture_tracker/features/fixtures/presentation/providers/fixtures_providers.dart';
+import 'package:football_fixture_tracker/features/splash/presentation/screens/splash_screen.dart';
 import 'package:football_fixture_tracker/main.dart';
 
 const pl = League(id: 2021, name: 'Premier League', areaName: 'England');
@@ -39,7 +40,7 @@ Future<FakeRepository> pumpApp(
         fixturesRepositoryProvider.overrideWithValue(repo),
         clockProvider.overrideWithValue(() => DateTime(2026, 11, 28, 9)),
       ],
-      child: const FootballFixtureApp(),
+      child: const FootballFixtureApp(showSplash: false),
     ),
   );
   await tester.pumpAndSettle();
@@ -47,6 +48,31 @@ Future<FakeRepository> pumpApp(
 }
 
 void main() {
+  testWidgets('splash shows first, then fades into fixtures', (tester) async {
+    final repo = FakeRepository();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          fixturesRepositoryProvider.overrideWithValue(repo),
+          clockProvider.overrideWithValue(() => DateTime(2026, 11, 28, 9)),
+        ],
+        child: const FootballFixtureApp(),
+      ),
+    );
+    await tester.pump();
+    // Let the splash image finish decoding (real async) so its timer starts.
+    await tester.runAsync(() => Future<void>.delayed(
+          const Duration(milliseconds: 500),
+        ));
+    expect(find.byType(SplashScreen), findsOneWidget);
+    expect(find.text('Today'), findsNothing);
+
+    await tester.pump(const Duration(seconds: 3));
+    await tester.pumpAndSettle();
+    expect(find.byType(SplashScreen), findsNothing);
+    expect(find.text('Today'), findsOneWidget);
+  });
+
   testWidgets('shows fixtures grouped under their league', (tester) async {
     await pumpApp(tester, result: [
       Fixture(

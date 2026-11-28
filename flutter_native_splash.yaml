@@ -1,0 +1,13 @@
+# Native launch screen shown before Flutter starts. Regenerate after edits with:
+#   dart run flutter_native_splash:create
+flutter_native_splash:
+  color: "#04141C"
+  # Full-bleed artwork (Android < 12 and iOS).
+  background_image: assets/images/splash.jpg
+  fullscreen: true
+
+  # Android 12+ only allows a solid color plus a small icon, so use the color.
+  android_12:
+    color: "#04141C"
+
+  web: false
